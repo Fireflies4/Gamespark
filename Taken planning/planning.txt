@@ -18,7 +18,7 @@ WEEK 3 - Nieuwe game (CREATE)
   Lessen: data presenteren, wireframes, CSRF, UX design
   Ma: wireframes maken (af)
   Di: formulier nieuwe game maken (af)
-  Wo: opslaan met prepared statement + afbeelding uploaden/URL
+  Wo: opslaan met prepared statement + afbeelding uploaden/URL (af)
   Do: validatie, foutmeldingen, dubbele game (naam + jaar) blokkeren (af)
   Vr: testen + sprint retrospective
 
@@ -33,8 +33,8 @@ WEEK 4 - Evaluatieweek 1
 WEEK 5 - Game wijzigen (UPDATE)
   Lessen: JS variabelen, sessions, agile werken, AI
   Ma: bewerk-pagina met ingevuld formulier
-  Di: wijzigingen opslaan (prepared statement)
-  Wo: afbeelding kunnen vervangen
+  Di: wijzigingen opslaan (prepared statement) (af)
+  Wo: afbeelding kunnen vervangen (af)
   Do: validatie + dubbele check
   Vr: testen, pull request, bord bijwerken
 

@@ -600,6 +600,11 @@ h2,
     font-family: 'Chakra Petch', Arial, sans-serif;
 }
 
+/* ---- Over ons ---- */
+.Liam {
+    padding-top: 20px;
+}
+
 /* ---- Header op een smal scherm (telefoon) ---- */
 .site-header nav a {
     white-space: nowrap;        /* "Over ons" blijft op één regel */
