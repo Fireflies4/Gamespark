@@ -14,5 +14,6 @@
         </div>
     </footer>
     <script src="js/multiselect.js"></script>
+    <script src="js/menu.js"></script>
 </body>
 </html>

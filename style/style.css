@@ -560,13 +560,129 @@ h2,
     white-space: nowrap;        /* "Over ons" blijft op één regel */
 }
 
-@media (max-width: 600px) {
-    .brand-naam {
-        display: none;          /* alleen het logo in het midden, zonder de tekst */
+/* Hamburgerknop: 3 streepjes. Op een groot scherm verborgen. */
+.hamburger {
+    display: none;
+    width: 42px;
+    height: 42px;
+    padding: 0 10px;
+    background: none;
+    border: 1px solid var(--rand);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.hamburger span {
+    display: block;
+    height: 2px;
+    margin: 5px 0;
+    background: var(--tekst);
+}
+
+/* Menu is open: knop blauw */
+.hamburger.open {
+    border-color: var(--accent);
+}
+
+.hamburger.open span {
+    background: var(--accent);
+}
+
+/* Account in het hamburgermenu: op een groot scherm verborgen */
+.site-header nav a.menu-account {
+    display: none;
+}
+
+.account-rondje {
+    display: block;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--grijs);
+}
+
+/* ---- Telefoon: logo links, hamburger rechts ---- */
+@media (max-width: 700px) {
+    .header-inner {
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+    }
+
+    .header-inner .brand {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+    }
+
+    /* Het rondje rechtsboven weg: account staat nu in het menu */
+    .site-header a.account {
+        display: none;
+    }
+
+    .hamburger {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    /* Account onderaan in het menu: rondje + tekst naast elkaar */
+    .site-header nav a.menu-account {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 6px;
+        padding-top: 14px;
+        border-top: 1px solid var(--rand);
+        border-radius: 0;
+    }
+
+    .logo {
+        width: 46px;
+        height: 46px;
+    }
+
+    /* Menu staat dicht, en klapt open OVER de pagina, direct onder de header.
+       position: absolute haalt het menu uit de header, zodat de header even hoog blijft. */
+    .site-header nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        justify-self: stretch;         /* over de hele breedte (op de computer staat dit op 'start') */
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 4px 5% 14px;          /* 5% links en rechts, net als .wrap (90% breed) */
+        background: var(--vlak);
+        border-bottom: 1px solid var(--rand);
+    }
+
+    .site-header nav.open {
+        display: flex;
     }
 
     .site-header nav a {
-        padding: 6px 8px;
+        padding: 12px 14px;
+        font-size: 15px;
+    }
+
+    /* Footer onder elkaar */
+    .footer-inner {
+        flex-direction: column;
+        gap: 14px;
+        padding: 20px 0;
+    }
+
+    .footer-links a {
+        white-space: nowrap;
+    }
+
+    /* Kop met knop (formulier, bewerken) onder elkaar */
+    .title-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
     }
 }
 
@@ -898,4 +1014,15 @@ h2,
 .rechts {
     text-align: right;
     justify-content: flex-end;
+}
+
+/* Admin-paneel op een telefoon: de tabel is te breed, dus zijwaarts scrollen binnen het paneel */
+@media (max-width: 700px) {
+    .paneel {
+        overflow-x: auto;
+    }
+
+    table.games {
+        min-width: 720px;
+    }
 }

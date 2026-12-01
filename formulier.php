@@ -42,6 +42,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $status = 'Wishlist';
     }
 
+    // CSRF-check:
+    if (!isset($_POST['token']) || $_POST['token'] != $_SESSION['token']) {
+        $fouten[] = 'Ongeldig formulier, probeer het opnieuw.';
+    }
+
     // Validatie
     if ($naam === '' || strlen($naam) > 100) {
         $fouten[] = 'Vul een naam in (maximaal 100 tekens).';
@@ -140,6 +145,7 @@ require __DIR__ . '/includes/header.php';
 <?php endif; ?>
 
 <form method="post" enctype="multipart/form-data" class="formulier">
+    <input type="hidden" name="token" value="<?php echo $_SESSION['token']; ?>">
 
     <div class="veld">
         <label for="naam">Naam *</label>

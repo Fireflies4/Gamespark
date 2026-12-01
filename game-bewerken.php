@@ -58,6 +58,7 @@ if (is_numeric($id)) {
     } ?>
 
     <form action="<?php echo $base_url; ?>/app/Http/Controllers/gamesController.php" method="POST" enctype="multipart/form-data" class="formulier">
+        <input type="hidden" name="token" value="<?php echo $_SESSION['token']; ?>">
         <input type="hidden" name="action" value="edit">
         <input type="hidden" name="id" value="<?php echo $id; ?>">
 

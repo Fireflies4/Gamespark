@@ -187,6 +187,7 @@ require __DIR__ . '/includes/header.php';
             <p>Weet je zeker dat je <strong><?php echo htmlspecialchars($teVerwijderen['naam']); ?></strong> wilt verwijderen? Dit kan niet ongedaan worden gemaakt.</p>
 
             <form action="<?php echo $base_url; ?>/app/Http/Controllers/gamesController.php" method="POST">
+                <input type="hidden" name="token" value="<?php echo $_SESSION['token']; ?>">
                 <input type="hidden" name="action" value="delete">
                 <input type="hidden" name="id" value="<?php echo $teVerwijderen['id']; ?>">
 

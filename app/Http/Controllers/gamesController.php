@@ -1,5 +1,13 @@
 <?php
 
+//Verbinding (start ook de sessie met het token)
+require_once __DIR__.'/../../../config/conn.php';
+
+if (!isset($_POST['token']) || $_POST['token'] != $_SESSION['token']) {
+    echo "Ongeldig formulier, probeer het opnieuw.";
+    exit();
+}
+
 $action = $_POST['action'] ?? '';
 
 if ($action == 'edit') {
