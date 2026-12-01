@@ -24,31 +24,6 @@
     --label-tekst: #0B1220;     /* tekst op de status-labels */
 }
 
-.licht {
-    --achtergrond: #CCDAD1;
-    --vlak: #FFFFFF;
-    --invoer: #FFFFFF;
-    --rand: #9CAEA9;
-    --grijs: #6F6866;
-    --tekst: #38302E;
-    --foto-rand: #788585;
-
-    --accent: #E0A458;
-    --accent-hover: #D18F3D;
-    --accent-tekst: #38302E;
-
-    --groen-tekst: #2F5A2A;
-    --groen-vlak: #E3F0DF;
-    --rood-tekst: #8A2A1F;
-    --rood-vlak: #F8E1DE;
-
-    --wishlist: #D8CCE3;
-    --in-bezit: #C9D9E8;
-    --speelt-nu: #C6DEBF;
-    --uitgespeeld: #EBD9A8;
-    --label-tekst: #38302E;
-}
-
 * {
     margin: 0;
     padding: 0;
@@ -89,6 +64,14 @@ a {
 .site-footer {
     background: var(--vlak);
     color: var(--tekst);
+}
+
+/* sticky header */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--rand);
 }
 
 /* 3 kolommen: menu links, logo in het midden, account rechts */
@@ -200,20 +183,28 @@ table.games {
     width: 100%;
     border-collapse: collapse;
     background: var(--vlak);
-    border: 1px solid var(--rand);
 }
 
 .games th {
-    padding: 10px 14px;
+    padding: 14px 16px;
     background: var(--achtergrond);
-    color: var(--tekst);
+    color: var(--grijs);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
     text-align: left;
 }
 
 .games td {
-    padding: 12px 14px;
+    padding: 14px 16px;
     border-top: 1px solid var(--rand);
     vertical-align: middle;
+}
+
+/* Rij iets lichter als je er met de muis overheen gaat */
+.games tbody tr:hover td {
+    background: var(--rand);
 }
 
 .thumb {
@@ -247,10 +238,6 @@ table.games {
         flex-direction: column;
         gap: 0.35rem;
     }
-.formulier .breed,
-.formulier .knoppen {
-        grid-column: 1 / -1;
-    }
 .formulier label {
         font-weight: bold;
         font-size: 0.9rem;
@@ -278,11 +265,6 @@ table.games {
     }
 .formulier .veld-notities textarea {
         flex: 1;
-    }
-.formulier .knoppen {
-        display: flex;
-        gap: 0.75rem;
-        margin-top: 0.5rem;
     }
 .formulier .veld-titel {
         font-weight: bold;
@@ -355,55 +337,10 @@ table.games {
 @media (max-width: 560px) {
 .formulier { grid-template-columns: 1fr; }
     }
-/* ---- Homepage ---- */
+/* ---- Koppen ---- */
 h2 {
     font-size: 18px;
     margin: 28px 0 12px;
-}
-
-.hero {
-    padding: 32px;
-    background: var(--vlak);
-    border: 1px solid var(--rand);
-}
-
-.hero p {
-    margin: 10px 0;
-    line-height: 1.5;
-}
-
-.kaarten {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-}
-
-.kaart {
-    background: var(--vlak);
-    border: 1px solid var(--rand);
-}
-
-.kaart img {
-    display: block;
-    width: 100%;
-    height: 120px;
-    object-fit: cover;
-    background: var(--achtergrond);
-}
-
-.kaart-tekst {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 10px 12px;
-    font-size: 12px;
-}
-
-/* Op een smal scherm 2 kaarten naast elkaar */
-@media (max-width: 700px) {
-    .kaarten {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
 /* ---- Game bekijken ---- */
@@ -559,6 +496,7 @@ h2 {
 /* ---- Popup: game verwijderen ---- */
 /* Donkere laag over de hele pagina */
 .popup-achtergrond {
+    z-index: 100;               /* boven de sticky header */
     position: fixed;
     top: 0;
     left: 0;
@@ -592,11 +530,23 @@ h2 {
 }
 
 /* ---- Lettertypes ---- */
-/* Koppen, logo-tekst en knoppen in Chakra Petch (gaming-gevoel), de rest in Inter (zie body) */
+/* Koppen, titels, labels en knoppen in Chakra Petch (gaming-gevoel), de rest in Inter (zie body) */
 h1,
 h2,
 .brand,
-.btn {
+.btn,
+.site-header nav a,
+.home-label,
+.sectie-label,
+.stat-label,
+.games th,
+.game-titel,
+.game-kaart-naam,
+.label,
+.veld-titel,
+.formulier label,
+.detail-gegevens th,
+.footer-links a {
     font-family: 'Chakra Petch', Arial, sans-serif;
 }
 
@@ -793,4 +743,159 @@ h2,
     .game-kaarten {
         grid-template-columns: repeat(2, 1fr);
     }
+}
+
+/* ==== Overzichtspagina (games.php) ==== */
+
+/* Kop van de pagina: tekst links, knop rechts */
+.pagina-kop {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.sectie-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.pagina-kop h1 {
+    font-size: 32px;
+}
+
+.pagina-sub {
+    margin-top: 6px;
+    color: var(--grijs);
+}
+
+.game-titel {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.game-titel:hover {
+    color: var(--accent);
+}
+
+.game-genre {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--grijs);
+}
+
+/* Knoppen naast elkaar */
+.acties {
+    display: flex;
+    gap: 6px;
+}
+
+/* Rode knop voor verwijderen */
+.btn-gevaar {
+    color: var(--rood-tekst);
+}
+
+.btn-gevaar:hover {
+    border-color: var(--rood-tekst);
+}
+
+/* Op een smal scherm: kop onder elkaar */
+@media (max-width: 700px) {
+    .pagina-kop {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ==== Admin-paneel (tabel op games.php) ==== */
+
+/* Sterren voor de rating: goud voor de score, de rest grijs */
+.ster-aan {
+    color: var(--uitgespeeld);
+}
+
+.ster-uit {
+    color: var(--rand);
+}
+.paneel {
+    overflow: hidden;
+    background: var(--vlak);
+    border: 1px solid var(--rand);
+    border-radius: 10px;
+}
+
+/* Titelbalk boven de tabel */
+.paneel-kop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--rand);
+}
+
+.paneel-kop h2 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.paneel-aantal {
+    font-size: 12px;
+    color: var(--grijs);
+}
+
+.paneel-leeg {
+    padding: 24px 20px;
+    color: var(--grijs);
+}
+
+.paneel table.games th,
+.paneel table.games td {
+    padding: 12px 14px;
+}
+
+.admin-id {
+    font-size: 12px;
+    color: var(--grijs);
+}
+
+/* Kleine cover + naam + genre naast elkaar */
+.admin-game {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-thumb {
+    display: block;
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: var(--achtergrond);
+}
+
+.admin-klein {
+    font-size: 13px;
+    color: var(--grijs);
+}
+
+.admin-sterren {
+    font-size: 14px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* Acties en de kop erboven rechts uitlijnen */
+.rechts {
+    text-align: right;
+    justify-content: flex-end;
 }
