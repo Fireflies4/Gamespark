@@ -33,7 +33,7 @@ $statement = $pdo->prepare($query);
 $statement->execute([]);
 $games = $statement->fetchAll();
 
-// Gegevens voor de header
+// header
 $paginaTitel = 'Home';
 $actief = 'home';
 require 'includes/header.php';
@@ -90,7 +90,6 @@ require 'includes/header.php';
         <?php foreach ($games as $game) { ?>
 
             <?php
-            // Als er geen plaatje is, gebruiken we het placeholder-plaatje
             if ($game['afbeelding_url'] == '') {
                 $plaatje = 'img/dummypicture.png';
             } else {
