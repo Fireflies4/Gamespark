@@ -551,8 +551,112 @@ h2,
 }
 
 /* ---- Over ons ---- */
-.Liam {
-    padding-top: 20px;
+
+/* Introductieblok: tekst links, foto rechts */
+.over-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 40px;
+    margin-bottom: 40px;
+    background: var(--vlak);
+    border: 1px solid var(--rand);
+    border-radius: 12px;
+}
+
+.over-hero h1 {
+    font-size: 36px;
+    line-height: 1.15;
+}
+
+.over-hero p {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--grijs);
+}
+
+.over-foto {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--foto-rand);
+    border-radius: 10px;
+}
+
+/* 4 kaarten met wat je kunt doen */
+.over-kaarten {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.over-kaart {
+    padding: 24px;
+    background: var(--vlak);
+    border: 1px solid var(--rand);
+    border-radius: 10px;
+}
+
+.over-nummer {
+    font-family: 'Chakra Petch', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.over-kaart h3 {
+    margin: 8px 0 6px;
+    font-family: 'Chakra Petch', Arial, sans-serif;
+    font-size: 17px;
+}
+
+.over-kaart p {
+    line-height: 1.6;
+    color: var(--grijs);
+}
+
+/* Afsluiter: tekst links, knoppen rechts, met een blauwe rand links */
+.over-actie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px 32px;
+    background: var(--vlak);
+    border: 1px solid var(--rand);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+}
+
+.over-actie h2 {
+    margin: 0 0 6px;
+}
+
+.over-actie p {
+    color: var(--grijs);
+}
+
+/* Over ons op een telefoon: alles onder elkaar */
+@media (max-width: 700px) {
+    .over-hero {
+        grid-template-columns: 1fr;
+        padding: 24px;
+    }
+
+    .over-hero h1 {
+        font-size: 28px;
+    }
+
+    .over-kaarten {
+        grid-template-columns: 1fr;
+    }
+
+    .over-actie {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
 
 /* ---- Header op een smal scherm (telefoon) ---- */
