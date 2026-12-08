@@ -10,6 +10,7 @@ $statussen  = ['Wishlist', 'In bezit', 'Speelt nu', 'Uitgespeeld'];
 $platformen = ['PC', 'PlayStation 5', 'PlayStation 4', 'Xbox Series X/S', 'Xbox One', 'Nintendo Switch', 'Nintendo Switch 2', 'Mobiel', 'Anders'];
 $genres     = ['Actie', 'Actie-avontuur', 'Avontuur', 'Battle royale', 'Educatief', 'Horror', 'Metroidvania', 'MMO', 'Open wereld', 'Party', 'Platformer', 'Puzzel', 'Racen', 'Ritme', 'Roguelike', 'RPG', 'Sandbox', 'Shooter', 'Simulatie', 'Sport', 'Strategie', 'Survival', 'Vechtspel', 'Visual novel', 'Anders'];
 $toegestaan = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif'];
+$minJaar    = 1950;          // oudste toegestane releasejaar
 $maxJaar    = date('Y') + 2; // huidig jaar + 2, zodat aankomende games ook kunnen
 
 $fouten = [];
@@ -56,8 +57,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (array_diff($gekozenGenres, $genres)) {
         $fouten[] = 'Kies alleen geldige genres.';
     }
+    // Releasedatum moet een echte datum zijn, met een jaar tussen $minJaar en $maxJaar
+    $datum = DateTime::createFromFormat('Y-m-d', $releasedatum);
     if ($releasedatum == '') {
         $fouten[] = "Vul een releasedatum in.";
+    } elseif (!$datum || $datum->format('Y-m-d') !== $releasedatum) {
+        $fouten[] = "Vul een geldige releasedatum in.";
+    } elseif ($datum->format('Y') < $minJaar || $datum->format('Y') > $maxJaar) {
+        $fouten[] = "Het releasejaar moet tussen $minJaar en $maxJaar liggen.";
     }
     if (!in_array($status, $statussen)) {
         $fouten[] = 'Kies een geldige status.';
@@ -187,7 +194,7 @@ require __DIR__ . '/includes/header.php';
 
     <div class="veld">
         <label for="releasedatum">Releasedatum *</label>
-        <input type="date" id="releasedatum" name="releasedatum" value="<?= e($releasedatum) ?>">
+        <input type="date" id="releasedatum" name="releasedatum" value="<?= e($releasedatum) ?>" min="<?= $minJaar ?>-01-01" max="<?= $maxJaar ?>-12-31">
     </div>
 
     <div class="veld">

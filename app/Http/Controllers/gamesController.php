@@ -34,7 +34,8 @@ if ($action == 'edit') {
     $allowed_statussen  = ['Wishlist', 'In bezit', 'Speelt nu', 'Uitgespeeld'];
     $allowed_ratings    = ['1', '2', '3', '4', '5'];
     $allowed_plaatjes   = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif'];
-    $maxJaar = date('Y') + 2;
+    $minJaar = 1950;          // oudste toegestane releasejaar
+    $maxJaar = date('Y') + 2; // huidig jaar + 2, zodat aankomende games ook kunnen
 
     // Controleren of alles goed is ingevuld. Fouten komen in deze lijst.
     $fouten = [];
@@ -66,8 +67,14 @@ if ($action == 'edit') {
     }
     $genre = implode(', ', $gekozenGenres); // ['RPG', 'Actie'] wordt "RPG, Actie"
 
+    // Releasedatum moet een echte datum zijn, met een jaar tussen $minJaar en $maxJaar
+    $datum = DateTime::createFromFormat('Y-m-d', $releasedatum);
     if ($releasedatum == '') {
-        $fouten[] = "vul een releasedatum in.";
+        $fouten[] = "Vul een releasedatum in.";
+    } elseif (!$datum || $datum->format('Y-m-d') !== $releasedatum) {
+        $fouten[] = "Vul een geldige releasedatum in.";
+    } elseif ($datum->format('Y') < $minJaar || $datum->format('Y') > $maxJaar) {
+        $fouten[] = "Het releasejaar moet tussen $minJaar en $maxJaar liggen.";
     }
 
     if (!in_array($status, $allowed_statussen)) {

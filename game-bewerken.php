@@ -107,7 +107,7 @@ if (is_numeric($id)) {
 
         <div class="veld">
             <label for="releasedatum">Releasedatum *</label>
-            <input type="date" name="releasedatum" id="releasedatum" value="<?php echo $game['releasedatum']; ?>">
+            <input type="date" name="releasedatum" id="releasedatum" value="<?php echo $game['releasedatum']; ?>" min="1950-01-01" max="<?php echo date('Y') + 2; ?>-12-31">
         </div>
 
         <div class="veld">
