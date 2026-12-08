@@ -14,15 +14,14 @@ $maxJaar    = date('Y') + 2; // huidig jaar + 2, zodat aankomende games ook kunn
 
 $fouten = [];
 $naam = $platform = $genre = $releasedatum = $status = $rating = $url = $notities = $aangeraden_door = '';
-$gekozen = [];
 $gekozenGenres = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $naam     = trim($_POST['naam'] ?? '');
-    $gekozen  = $_POST['platform'] ?? [];
-    if (!is_array($gekozen)) {
-        $gekozen = [];
+    $platform = $_POST['platform'] ?? '';
+    if (!is_string($platform)) {
+        $platform = '';
     }
     $gekozenGenres = $_POST['genre'] ?? [];
     if (!is_array($gekozenGenres)) {
@@ -51,10 +50,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($naam === '' || strlen($naam) > 100) {
         $fouten[] = 'Vul een naam in (maximaal 100 tekens).';
     }
-    if (!$gekozen || array_diff($gekozen, $platformen)) {
-        $fouten[] = 'Kies minstens één geldig platform.';
+    if (!in_array($platform, $platformen, true)) {
+        $fouten[] = 'Kies een geldig platform.';
     }
-    $platform = implode(', ', $gekozen);
     if (array_diff($gekozenGenres, $genres)) {
         $fouten[] = 'Kies alleen geldige genres.';
     }
@@ -153,19 +151,13 @@ require __DIR__ . '/includes/header.php';
     </div>
 
     <div class="veld">
-        <span class="veld-titel">Platforms *</span>
-        <details class="multiselect" id="platform-kiezer">
-            <summary>-- Kies platforms --</summary>
-            <div class="opties">
-                <?php foreach ($platformen as $p): ?>
-                    <label>
-                        <input type="checkbox" name="platform[]" value="<?= e($p) ?>"
-                            <?= in_array($p, $gekozen) ? 'checked' : '' ?>>
-                        <?= e($p) ?>
-                    </label>
-                <?php endforeach; ?>
-            </div>
-        </details>
+        <label for="platform">Platform *</label>
+        <select id="platform" name="platform">
+            <option value="">-- Kies een platform --</option>
+            <?php foreach ($platformen as $p): ?>
+                <option value="<?= e($p) ?>" <?= $platform === $p ? 'selected' : '' ?>><?= e($p) ?></option>
+            <?php endforeach; ?>
+        </select>
     </div>
 
     <div class="veld">
