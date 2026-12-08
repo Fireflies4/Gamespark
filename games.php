@@ -99,7 +99,6 @@ require __DIR__ . '/includes/header.php';
         <table class="games">
             <thead>
                 <tr>
-                    <th>#</th>
                     <th>Game</th>
                     <th>Platform</th>
                     <th>Status</th>
@@ -138,7 +137,6 @@ require __DIR__ . '/includes/header.php';
                     ?>
 
                     <tr>
-                        <td class="admin-id">#<?php echo $game['id']; ?></td>
                         <td>
                             <div class="admin-game">
                                 <img class="admin-thumb" src="<?php echo htmlspecialchars($plaatje); ?>" alt="<?php echo htmlspecialchars($game['naam']); ?>">
