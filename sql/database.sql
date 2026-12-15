@@ -4,7 +4,7 @@ USE gamespark;
 CREATE TABLE IF NOT EXISTS games (
     id INT AUTO_INCREMENT PRIMARY KEY,
     naam VARCHAR(100) NOT NULL,
-    afbeelding_url VARCHAR(255),
+    afbeelding_url VARCHAR(1000),
     platform VARCHAR(150) NOT NULL,
     genre VARCHAR(255),
     releasedatum DATE NOT NULL,
