@@ -78,8 +78,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (strlen($aangeraden_door) > 80) {
         $fouten[] = 'Aangeraden door mag maximaal 80 tekens zijn.';
     }
-    if (strlen($url) > 1000) {
-        $fouten[] = 'De link mag maximaal 1000 tekens zijn.';
+    if (strlen($url) > 2000) {
+        $fouten[] = 'De link mag maximaal 2000 tekens zijn.';
     }
 
     // Afbeelding: upload heeft voorrang op de link

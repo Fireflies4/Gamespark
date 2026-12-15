@@ -13,3 +13,7 @@ $dbPass = '';
 
 //De url waarop jouw project staat. Géén slash aan het einde.
 $base_url = 'http://gamespark.test';
+
+//Debug-modus: true = PHP-fouten op het scherm en precieze foutmeldingen bij inloggen.
+//Zet dit op false als de site echt online gaat.
+$debug = true;
