@@ -26,7 +26,6 @@ function bijwerken(kiezerId, legeTekst) {
 
 // Alle keuzelijsten bijwerken
 function alleBijwerken() {
-    bijwerken('platform-kiezer', '-- Kies platforms --');
     bijwerken('genre-kiezer', '-- Kies genres --');
 }
 

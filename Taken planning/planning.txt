@@ -11,8 +11,8 @@ WEEK 2 - Overzicht (READ)
   Ma: database + verbinding (PDO) maken (af)
   Di: overzichtspagina (naam, afbeelding, platform, status, rating) (af)
   Wo: detailpagina van een game (af)
-  Do: output escapen tegen XSS, styling
-  Vr: testen, pull request, bord bijwerken
+  Do: output escapen tegen XSS, styling(af)
+  Vr: testen, pull request, bord bijwerken (af)
 
 WEEK 3 - Nieuwe game (CREATE)
   Lessen: data presenteren, wireframes, CSRF, UX design
@@ -20,7 +20,7 @@ WEEK 3 - Nieuwe game (CREATE)
   Di: formulier nieuwe game maken (af)
   Wo: opslaan met prepared statement + afbeelding uploaden/URL (af)
   Do: validatie, foutmeldingen, dubbele game (naam + jaar) blokkeren (af)
-  Vr: testen + sprint retrospective
+  Vr: testen + sprint retrospective (af)
 
 WEEK 4 - Evaluatieweek 1
   Lessen: attractiepagina, presenteren, SQL injectie

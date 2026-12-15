@@ -97,9 +97,28 @@ a {
 .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
     font-size: 15px;
     text-decoration: none;
+}
+
+/* Tekst "GameSpark" naast het logo */
+.brand-naam {
+    display: inline-block;
+    max-width: 150px;
+    margin-left: 12px;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: max-width 0.3s, margin-left 0.3s, transform 0.3s 0.3s, opacity 0.3s 0.3s;
+}
+
+/* Naar beneden gescrold (js/header.js zet de class "gescrold" op de header):
+   eerst schuift de tekst omhoog en verdwijnt, daarna schuift het logo naar het midden */
+.site-header.gescrold .brand-naam {
+    max-width: 0;
+    margin-left: 0;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: transform 0.3s, opacity 0.3s, max-width 0.3s 0.3s, margin-left 0.3s 0.3s;
 }
 
 .logo {
@@ -402,6 +421,8 @@ h2 {
 }
 
 .label {
+    display: inline-block;
+    white-space: nowrap;        /* "Speelt nu" blijft op één regel */
     padding: 3px 10px;
     border-radius: 12px;
     background: var(--rand);
@@ -530,7 +551,6 @@ h2 {
 }
 
 /* ---- Lettertypes ---- */
-/* Koppen, titels, labels en knoppen in Chakra Petch (gaming-gevoel), de rest in Inter (zie body) */
 h1,
 h2,
 .brand,
@@ -552,7 +572,6 @@ h2,
 
 /* ---- Over ons ---- */
 
-/* Introductieblok: tekst links, foto rechts */
 .over-hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -935,11 +954,14 @@ h2,
 .game-kaart-onder {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;                     /* te smal? dan de rating onder het label */
+    gap: 6px 8px;
     justify-content: space-between;
     margin-top: 10px;
 }
 
 .game-kaart-rating {
+    white-space: nowrap;                 /* ster en cijfer op één regel */
     font-size: 13px;
     color: var(--uitgespeeld);           /* gouden ster */
 }
@@ -1070,6 +1092,58 @@ h2,
 .paneel-aantal {
     font-size: 12px;
     color: var(--grijs);
+}
+
+/* Filter boven de tabel: label, keuzelijst en knoppen naast elkaar */
+.filters {
+    display: flex;
+    flex-wrap: wrap;                     /* te smal? dan naar de volgende regel */
+    align-items: flex-end;
+    gap: 10px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--rand);
+}
+
+/* Label boven de keuzelijst */
+.filter-veld {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.filter-knoppen {
+    display: flex;
+    gap: 8px;
+}
+
+/* Op een smal scherm 2 filters naast elkaar, knoppen eronder */
+@media (max-width: 700px) {
+    .filter-veld {
+        flex: 1 1 calc(50% - 10px);
+    }
+
+    .filter-veld select {
+        width: 100%;
+    }
+
+    .filter-knoppen {
+        flex-basis: 100%;
+    }
+}
+
+.filters label {
+    font-size: 12px;
+    color: var(--grijs);
+}
+
+.filters select {
+    padding: 6px 8px;
+    font: inherit;
+    font-size: 13px;
+    border: 1px solid var(--rand);
+    border-radius: 6px;
+    background: var(--invoer);
+    color: var(--tekst);
 }
 
 .paneel-leeg {
